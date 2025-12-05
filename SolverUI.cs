@@ -112,8 +112,8 @@ public class SolverUI
         _solveButton.IgnoreEvents = !interactable;
         _solveButton.SetSecondaryColor(color);
 
-        var rect = _solveButton.gameObject.GetComponent<Pigeon.UI.Rect>();
-        rect.color = color;
+        //var rect = _solveButton.gameObject.GetComponent<Pigeon.UI.Rect>();
+        //rect.color = color;
     }
 
     internal void AddSolveButton()
@@ -127,7 +127,7 @@ public class SolverUI
 
         var upgradeList = GameObject.Find("Gear Details/UpgradeList");
 
-        var sort = GameObject.Find("Gear Details/UpgradeList/OpenSort");
+        var sort = GameObject.Find("Gear Details/UpgradeList/Sort");
         var search = GameObject.Find("Gear Details/UpgradeList/Search");
         var counter = GameObject.Find("Gear Details/UpgradeList/Count");
         if (upgradeList == null || sort == null || search == null || counter == null) return;

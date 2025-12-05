@@ -26,7 +26,7 @@ public class Solver(GearDetailsWindow gearDetailsWindow, List<UpgradeInstance> u
         var key = new Tuple<UpgradeInstance, int>(upgrade, rotation);
         if (_offsetCache.TryGetValue(key, out var baseOffset))
             return new Offset(cell.X + baseOffset.OffsetX, cell.Y + baseOffset.OffsetY);
-        var pattern = upgrade.Pattern;
+        var pattern = upgrade.GetPattern();
         var modifiedMap = pattern.GetModifiedMap(rotation);
         var patternWidthHalf = modifiedMap.width / 2;
 
@@ -132,7 +132,7 @@ public class Solver(GearDetailsWindow gearDetailsWindow, List<UpgradeInstance> u
     public bool CanFitAll()
     {
         var gridCells = _hexMap.Height * _hexMap.Width;
-        var sumOfPatternCells = upgrades.Select(u => u.Pattern.GetCellCount()).Sum();
+        var sumOfPatternCells = upgrades.Select(u => u.GetPattern().GetCellCount()).Sum();
         return sumOfPatternCells <= gridCells;
     }
 }
